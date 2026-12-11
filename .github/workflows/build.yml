@@ -1,0 +1,22 @@
+name: Build AutoWalk
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile AutoWalk.exe
+        shell: cmd
+        run: |
+          "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /out:AutoWalk.exe AutoWalk\AutoWalk.cs
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoWalk
+          path: AutoWalk.exe
